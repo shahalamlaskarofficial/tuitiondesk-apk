@@ -20,11 +20,12 @@ jobs:
       - name: Unpack ZIP into repository
         run: |
           if [ -f "tuitiondesk-v3-github.zip" ]; then
-            unzip -o tuitiondesk-v3-github.zip -d .
+            unzip -o tuitiondesk-v3-github.zip -d . -x ".github/*"
             rm -f tuitiondesk-v3-github.zip
           else
-            echo "Zip file already unpacked."
+            echo "Zip file not found (already unpacked)."
           fi
+          ls -la
           ls -la www
 
       - name: Commit unpacked files back to main
