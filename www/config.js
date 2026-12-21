@@ -7,7 +7,7 @@
 
 window.TUITIONDESK_CONFIG = {
   SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: "",
+  SUPABASE_ANON_KEY: "sb_publishable_O6uVrqwwJdRxMS0Ce1uDvw_oVrcKT7O",
 
   // Passcode used ONLY in Offline Local Mode (before Supabase is connected)
   OFFLINE_APP_PIN: "2026",
