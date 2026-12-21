@@ -1,0 +1,134 @@
+TUITIONDESK PROPRIETARY SOFTWARE LICENSE & END-USER AGREEMENT
+Version 1.0 — Effective December 2026
+Copyright (c) 2026 Shah Alam Laskar. All Rights Reserved.
+
+========================================================================
+1. OWNERSHIP & INTELLECTUAL PROPERTY
+========================================================================
+"TuitionDesk" (including all source code, HTML/CSS/JavaScript files,
+PostgreSQL schemas, Row Level Security policies, RPC functions, PDF
+report templates, UI designs, branding, screenshots, documentation, and
+compiled Android APK/AAB packages — collectively, the "Software") is the
+exclusive proprietary property of Shah Alam Laskar ("Licensor").
+
+The Software is protected under the Indian Copyright Act, 1957, the
+Information Technology Act, 2000, and applicable international copyright
+and intellectual property treaties. The Software is licensed, not sold.
+No title or ownership of any intellectual property rights is transferred
+under this Agreement.
+
+========================================================================
+2. GRANT OF LIMITED LICENSE
+========================================================================
+Subject to active payment of applicable subscription or licensing fees
+and continuous compliance with this Agreement, Licensor grants an
+authorised coaching centre ("Licensee") a limited, non-exclusive,
+non-transferable, non-sublicensable, revocable license to:
+
+  (a) Install and operate the compiled TuitionDesk mobile application on
+      one (1) authorised owner/administrator Android device per active
+      license key; and
+  (b) Permit enrolled students and linked parents/guardians to access
+      their designated Parent & Student Portal accounts strictly for
+      that coaching centre's legitimate educational administration.
+
+No license is granted to inspect, clone, fork, redistribute, or rebuild
+the underlying source repository.
+
+========================================================================
+3. STRICT RESTRICTIONS & ANTI-PIRACY
+========================================================================
+You shall NOT, and shall not permit any third party to:
+
+  (a) Copy, modify, adapt, translate, or create derivative works from
+      any part of the Software or its database schema;
+  (b) Reverse engineer, decompile, disassemble, de-obfuscate, or extract
+      source code, API workflows, or assets from any APK, AAB, or web
+      bundle;
+  (c) Bypass, tamper with, or circumvent server-side license checks,
+      1-device binding, Row Level Security (RLS) policies, or expiry
+      controls;
+  (d) Share, rent, lease, resell, sublicense, white-label, or transfer a
+      license key or compiled build to another coaching centre, branch,
+      or third party;
+  (e) Remove, alter, or obscure any copyright notices, developer
+      credits, privacy notices, or proprietary legends within the
+      Software.
+
+========================================================================
+4. SERVER-SIDE VERIFICATION & REMOTE SUSPENSION
+========================================================================
+The Software enforces active licensing through server-side verification
+and hardware/device identifier binding. Licensor reserves the right to
+immediately pause, suspend, or revoke access to the Owner Dashboard
+without liability if:
+
+  (a) A subscription period expires or fees remain unpaid;
+  (b) License key sharing, unauthorised device cloning, or tampering is
+      detected; or
+  (c) Licensee breaches any material term of this Agreement.
+
+========================================================================
+5. DIRECT UPI PAYMENTS & FINANCIAL DISCLAIMER
+========================================================================
+TuitionDesk provides direct UPI intent links and manual UTR reference
+tracking solely as an administrative convenience between coaching
+centres and parents. Licensor does NOT process, custody, settle, or
+guarantee payments, charges zero payment-gateway commission, and bears
+no responsibility for failed transfers, incorrect UPI IDs, fake UTR
+claims, bank disputes, or tax compliance of the Licensee.
+
+========================================================================
+6. DATA RESPONSIBILITY & COMPLIANCE
+========================================================================
+Licensee (coaching centre owner) acts as the primary data fiduciary for
+student and parent records entered into their workspace and is solely
+responsible for obtaining parent/guardian consent before enrolling minor
+students and maintaining accurate fee, attendance, and academic records.
+
+========================================================================
+7. THIRD-PARTY OPEN-SOURCE COMPONENTS
+========================================================================
+Certain third-party libraries bundled or referenced by the Software —
+including Capacitor, Tailwind CSS, jsPDF, jsPDF-AutoTable, and the
+Supabase JavaScript Client — remain subject to their respective
+open-source licenses (such as the MIT License). Nothing in this
+Agreement restricts rights granted under those third-party licenses as
+they apply solely to those unmodified third-party components.
+
+========================================================================
+8. DISCLAIMER OF WARRANTIES & LIMITATION OF LIABILITY
+========================================================================
+THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE," WITHOUT WARRANTIES
+OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR
+A PARTICULAR PURPOSE, OR UNINTERRUPTED CLOUD AVAILABILITY.
+
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT SHALL LICENSOR BE
+LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE
+DAMAGES, LOSS OF DATA, OR LOSS OF REVENUE ARISING OUT OF USE OR
+INABILITY TO USE THE SOFTWARE. LICENSOR'S TOTAL AGGREGATE LIABILITY
+SHALL NOT EXCEED THE LICENSE FEE PAID BY LICENSEE TO LICENSOR IN THE
+THREE (3) MONTHS IMMEDIATELY PRECEDING THE CLAIM.
+
+========================================================================
+9. TERMINATION
+========================================================================
+This license terminates automatically if you fail to comply with any
+term herein. Upon termination, you must cease all use of the Software
+and uninstall all copies. Sections 1, 3, 5, 8, and 10 survive
+termination.
+
+========================================================================
+10. GOVERNING LAW & JURISDICTION
+========================================================================
+This Agreement is governed by and construed in accordance with the laws
+of the Republic of India. Any disputes arising under or in connection
+with this Agreement shall be subject to the exclusive jurisdiction of
+the competent courts in the State of Assam, India.
+
+========================================================================
+11. CONTACT & COMMERCIAL LICENSING
+========================================================================
+Developer / Licensor : Shah Alam Laskar
+Website              : https://shahalamlaskar.click
+Email                : shahalamlaskar.official@gmail.com
