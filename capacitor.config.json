@@ -2,5 +2,10 @@
   "appId": "in.tuitiondesk.app",
   "appName": "TuitionDesk",
   "webDir": "www",
-  "bundledWebRuntime": false
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "Share": {}
+  }
 }

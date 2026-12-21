@@ -1,138 +1,63 @@
-# <div align="center">
+<div align="center">
 
-# 🎓 TuitionDesk
+# TuitionDesk v3
 
-**Mobile-First Coaching & Tuition Management OS for Indian Tuition Centres**
+**Fast, Delivery-Ready Coaching Management App for Indian Tuition Centres**
 
-[![APK Build](https://img.shields.io/github/actions/workflow/status/YOUR_USERNAME/tuitiondesk-apk/build-apk.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=APK%20Build)](https://github.com/YOUR_USERNAME/tuitiondesk-apk/actions)
-[![Latest Release](https://img.shields.io/github/v/release/YOUR_USERNAME/tuitiondesk-apk?style=for-the-badge&logo=github&color=4F46E5&label=Latest%20APK)](https://github.com/YOUR_USERNAME/tuitiondesk-apk/releases)
-[![Downloads](https://img.shields.io/github/downloads/YOUR_USERNAME/tuitiondesk-apk/total?style=for-the-badge&color=10B981)](https://github.com/YOUR_USERNAME/tuitiondesk-apk/releases)
-
-[![Android API 36](https://img.shields.io/badge/Target%20SDK-Android%2016%20(API%2036)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](#-download--install-apk)
-[![Capacitor 8](https://img.shields.io/badge/Capacitor-8.0-119EFF?style=for-the-badge&logo=capacitor&logoColor=white)](https://capacitorjs.com/)
-[![React 18](https://img.shields.io/badge/React-18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-UI-0F172A?style=for-the-badge&logo=tailwind-css&logoColor=38B2AC)](https://tailwindcss.com/)
-[![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20RLS-18181B?style=for-the-badge&logo=supabase&logoColor=3ECF8E)](https://supabase.com/)
-
-[Download Latest APK](https://github.com/YOUR_USERNAME/tuitiondesk-apk/releases/latest) • [Features](#-key-features) • [Architecture](#-system-architecture) • [Setup Guide](#-quick-setup-guide) • [Security](#-security--licensing)
+![Private Repo](https://img.shields.io/badge/Repository-Private-1E1B4B?style=for-the-badge&logo=github&logoColor=white)
+![Target SDK](https://img.shields.io/badge/Target%20SDK-Android%2016%20(API%2036)-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Capacitor 8](https://img.shields.io/badge/Capacitor-8.0-119EFF?style=for-the-badge&logo=capacitor&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20RLS-18181B?style=for-the-badge&logo=supabase&logoColor=3ECF8E)
+![PDF Export](https://img.shields.io/badge/PDF-Report%20Cards%20%26%20Attendance-DC2626?style=for-the-badge)
 
 </div>
 
 ---
 
-## 📌 Overview
+## What's New in v3
 
-**TuitionDesk** replaces scattered WhatsApp groups, paper attendance registers, and manual fee diaries with one clean Android & Web application built specifically for small and mid-sized coaching centres in India.
-
-It pairs a **zero-commission Direct UPI + UTR verification workflow**, **Parent-Confirmed Attendance** with multi-child sibling support, sequential auto-generated **Roll Numbers (`TD-2026-101+`)**, and a **server-side anti-piracy license engine** powered by Supabase.
+- **Snappy Zero-Build UI:** Removed runtime Babel transpilation and heavy WebView blur/glow effects for instant launch and fast scrolling on Android phones.
+- **Advanced Attendance System:**
+  - `P` (Present), `A` (Absent), `L` (Late), and `E` (Excused Leave) with date picker history.
+  - One-tap **Mark Unmarked Present** (automatically preserves parent-reported absences and conflicts).
+  - Real-time **Conflict Detection** floating parent/teacher mismatches to the top.
+  - **Per-Student Monthly Calendar & History Modal** with calculated attendance %.
+  - Multi-parent **Alert Unreported Absentees** WhatsApp queue.
+- **Built-in PDF Generation & Native Android Share (WhatsApp):**
+  - **Individual Student Attendance Record PDF** (date-by-date log, parent notes, summary KPIs, `<75%` warning, signature block).
+  - **Student Academic Report Card PDF** (marks, %, grade, homework progress, teacher remarks).
+  - **Batch Monthly Attendance Summary PDF** (`P / A / L / E / %` matrix).
+  - **Verified Fee Receipt PDF** (with UTR reference).
+  - Uses `@capacitor/filesystem` + `@capacitor/share` so tapping Share opens Android's native Share Sheet directly to WhatsApp.
+- **Dual-Mode Supabase Integration:**
+  - Runs immediately in **Offline Local Mode** before setup (default passcode `2026`).
+  - Paste `SUPABASE_URL` and `SUPABASE_ANON_KEY` in `www/config.js` to switch straight to **Supabase Cloud Mode** (server-side license binding, remote kill-switch, RLS, UTR verification, and account deletion RPC).
 
 ---
 
-## ✨ Key Features
-
-| Module | What It Does |
-| :--- | :--- |
-| **💰 Fee Collection & UTR Approval** | Tracks pending fees in `₹`, overdue counts, and 1-tap WhatsApp reminders (`wa.me`). Parents pay directly to the centre's UPI ID and submit their 12-digit UTR for teacher verification—preventing fake payment screenshots at **0% gateway fees**. |
-| **✅ Parent-Confirmed Attendance** | Separates **Parent Confirmation** (`Attended`, `Absent`, `Not sure` + optional reason within a 15-minute edit window) from **Teacher Verification**. The Exception Board floats reported absences and conflicts to the top and avoids sending redundant absent alerts. |
-| **📊 Weekly Tests & Analytics** | Tracks weekly scores, batch rank badges, and visual test-score bar charts with 1-tap **WhatsApp Report Card** sharing. |
-| **👪 Multi-Child Parent Portal** | Parents sign in with their 10-digit mobile number + PIN and are strictly scoped via server RLS to their own linked children, complete with a sibling switcher, radial attendance ring, homework list, and UPI fee pay. |
-| **🏢 Owner Dashboard & Audit Trail** | Displays active student roster with atomic sequential **Roll Numbers**, referral lead tracking with WhatsApp chat links, and an append-only **Audit Log** of every attendance and payment event. |
-| **🔐 Server-Side License Control** | Zero hardcoded keys inside the APK. Supports 1-device binding, optional subscription expiry dates, and an instant remote kill-switch from Supabase. |
-
----
-
-## 🏗️ System Architecture
+## Repository Structure
 
 ```text
-┌──────────────────────────────────────────────────────────┐
-│            TuitionDesk Android App (Capacitor 8)         │
-│       React 18 + Tailwind CSS  •  Android 16 (API 36)    │
-└───────────────────────────┬──────────────────────────────┘
-                            │ HTTPS + Auth JWT
-                            ▼
-┌──────────────────────────────────────────────────────────┐
-│             Supabase Backend (ap-south-1)                │
-│  • PostgreSQL + Strict Row Level Security (RLS)          │
-│  • Server-Only `licenses` Table (Device Binding)         │
-│  • Security Definer RPCs (Roll Nos, UTR, Attendance)     │
-│  • Append-Only `audit_logs` & Account Deletion RPC       │
-└───────────────┬──────────────────────────┬───────────────┘
-                │                          │
-                ▼                          ▼
-   [ Direct UPI Intent ]         [ WhatsApp Deep Links ]
-  GPay / PhonePe / Paytm         Fee, Absent & Test Alerts
-```
-
----
-
-## 📂 Repository Structure
-
-```text
-tuitiondesk-apk/
-├── .github/
-│   └── workflows/
-│       └── build-apk.yml      # GitHub Actions CI/CD (Node 22 + Java 21 → APK Release)
+├── .github/workflows/build-apk.yml   # Builds API 36 APK via Node 22 + Java 21
+├── supabase/schema.sql               # Complete PostgreSQL schema + RLS + RPCs
 ├── www/
-│   └── index.html             # Complete TuitionDesk React + Supabase Web App
-├── capacitor.config.json      # Capacitor Android app config (in.tuitiondesk.app)
-├── package.json               # Capacitor 8 dependencies
+│   ├── config.js                     # Edit ONLY this file to connect Supabase
+│   ├── index.html                    # Lean app shell + jsPDF + Supabase CDNs
+│   ├── styles.css                    # Fast flat mobile CSS (safe-area aware)
+│   ├── pdf-utils.js                  # Report Card, Attendance & Receipt PDFs
+│   └── app.js                        # Zero-Babel Dual-Mode app logic
+├── capacitor.config.json
+├── package.json
 └── README.md
 ```
 
 ---
 
-## 🚀 Quick Setup Guide
+## Quick Supabase Connection (5 Minutes)
 
-### 1. Backend Setup (Supabase — Free Tier)
-1. Create a new project at [supabase.com](https://supabase.com/) (recommended region: **Mumbai `ap-south-1`**).
-2. Go to **Authentication → Providers → Email**, toggle **OFF** `Confirm email`, and click **Save**.
-3. Open **SQL Editor → New query** and run the database schema, RLS policies, and RPC functions script.
-4. Go to **Project Settings → API** and copy your **Project URL** and **`anon` public key**.
-
-### 2. Connect Frontend & Build APK on GitHub
-1. Open `www/index.html` and replace `SUPABASE_URL` and `SUPABASE_ANON_KEY` with your Supabase values.
-2. In your GitHub repo, go to **Settings → Actions → General → Workflow permissions** and enable **Read and write permissions**.
-3. Commit and push to `main`. GitHub Actions will automatically compile the Android app and publish `app-debug.apk` under **Releases**.
-
-### 3. Download & Install APK
-1. Open the [**Releases**](https://github.com/YOUR_USERNAME/tuitiondesk-apk/releases/latest) section of this repository.
-2. Download **`app-debug.apk`** on your Android phone and install it.
-3. Sign up as a **Teacher / Owner** and activate with a key from your Supabase `licenses` table (default starter key: `TD-FOUNDER-2026`).
-
----
-
-## 🔐 Security & Licensing
-
-- **No Secrets in APK:** License validation, device binding, roll number generation, and payment status transitions run strictly inside PostgreSQL `SECURITY DEFINER` RPCs—never in frontend JavaScript.
-- **Row Level Security (RLS):** Owners can only access students belonging to their own active, licensed institution; parents can only read records linked to their authenticated mobile number.
-- **Remote License Management:** Add new client keys anytime in Supabase **Table Editor → `licenses`**. Unchecking `is_active` immediately syncs to `institutions` via database trigger and revokes access.
-- **Google Play Readiness:** Targets **Android 16 (API 36)** via Capacitor 8, includes mandatory **In-App Account Deletion** (`delete_own_account`), and keeps license provisioning outside the app to comply with Play Billing policies.
-
----
-
-## 🛠️ Tech Stack
-
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![React](https://img.shields.io/badge/React_18-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)
-![Capacitor](https://img.shields.io/badge/Capacitor_8-119EFF?style=flat-square&logo=capacitor&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=flat-square&logo=postgresql&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=github-actions&logoColor=white)
-
----
-
-## 👨‍💻 Developer
-
-**Shah Alam Laskar**
-
-[![Website](https://img.shields.io/badge/Website-shahalamlaskar.click-4F46E5?style=for-the-badge&logo=googlechrome&logoColor=white)](https://shahalamlaskar.click)
-[![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:shahalamlaskar.official@gmail.com)
-[![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/YOUR_USERNAME)
-
----
-
-<div align="center">
-  <sub>Built for small Indian coaching centres • All rights reserved © 2026 TuitionDesk</sub>
-</div>
+1. Create a project at **supabase.com** (region: Mumbai `ap-south-1`).
+2. Go to **Authentication -> Providers -> Email** and turn **OFF** `Confirm email`.
+3. Paste `supabase/schema.sql` into **SQL Editor -> New query** and click **Run**.
+4. Copy **Project URL** and **`anon` public key** from **Project Settings -> API**.
+5. Paste them into **`www/config.js`** and push to `main` — GitHub Actions builds the cloud-connected APK automatically.
+6. Starter Founder license key: **`TD-FOUNDER-2026`**.
