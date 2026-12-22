@@ -1,22 +1,102 @@
+name: Build Protected TuitionDesk APK (API 36)
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - '**.md'
+      - 'screenshots/**'
+      - 'supabase/**'
+      - 'LICENSE'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Auto-Unpack Clean Update Bundle (if uploaded)
+        run: |
+          if [ -f "tuitiondesk-clean-update.zip" ]; then
+            unzip -o tuitiondesk-clean-update.zip -d .
+            rm -f tuitiondesk-clean-update.zip tuitiondesk-app-fix.zip tuitiondesk-supabase-kit.zip
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: unpack clean TuitionDesk v3.5 + Shield [skip ci]"
+              git push origin HEAD:main
+            fi
+          fi
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
       - name: Inject Supabase Secrets into config.js
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
-          node <<'EOF'
-          const fs = require("fs");
-          const url = (process.env.SUPABASE_URL || "").trim().replace(/^["']+|["']+$/g, "");
-          const key = (process.env.SUPABASE_ANON_KEY || "").trim().replace(/^["']+|["']+$/g, "");
-          if (!url.startsWith("https://") || !key || /\s/.test(url) || /\s/.test(key)) {
-            console.error("ERROR: SUPABASE_URL or SUPABASE_ANON_KEY is empty or has a space/line break in the middle.");
-            process.exit(1);
-          }
-          const cfg = {
-            SUPABASE_URL: url,
-            SUPABASE_ANON_KEY: key,
-            OFFLINE_APP_PIN: "2026",
-            PRIVACY_POLICY_URL: "https://shahalamlaskar.click/tuitiondesk/privacy"
-          };
-          fs.writeFileSync("www/config.js", "window.TUITIONDESK_CONFIG = " + JSON.stringify(cfg, null, 2) + ";\n");
-          console.log("Generated valid www/config.js cleanly.");
-          EOF
+          node -e '
+            const fs = require("fs");
+            const strip = (s) => (s || "").trim().replace(/^["\x27]+|["\x27]+$/g, "").trim();
+            const url = strip(process.env.SUPABASE_URL);
+            const key = strip(process.env.SUPABASE_ANON_KEY);
+            if (!url.startsWith("https://") || !key || /\s/.test(url) || /\s/.test(key)) {
+              console.error("ERROR: SUPABASE_URL or SUPABASE_ANON_KEY is empty or has a space/line break in the middle.");
+              process.exit(1);
+            }
+            const cfg = {
+              SUPABASE_URL: url,
+              SUPABASE_ANON_KEY: key,
+              OFFLINE_APP_PIN: "2026",
+              PRIVACY_POLICY_URL: "https://shahalamlaskar.click/tuitiondesk/privacy"
+            };
+            fs.writeFileSync("www/config.js", "window.TUITIONDESK_CONFIG = " + JSON.stringify(cfg, null, 2) + ";\n");
+            console.log("Generated valid www/config.js cleanly.");
+          '
+
+      - name: Obfuscate Client JavaScript for APK Protection
+        run: |
+          npm install --no-save javascript-obfuscator
+          for f in www/app.js www/pdf-utils.js www/config.js www/security-engine.js; do
+            if [ ! -f "$f" ]; then
+              echo "ERROR: Missing $f"
+              exit 1
+            fi
+            npx javascript-obfuscator "$f" --output "$f" --compact true --control-flow-flattening false --string-array true --string-array-encoding base64 --rename-globals false
+          done
+
+      - name: Install Capacitor & Sync Android
+        run: |
+          npm install --legacy-peer-deps
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Publish Protected APK to Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v3.5.${{ github.run_number }}
+          name: TuitionDesk v3.5.${{ github.run_number }}
+          files: android/app/build/outputs/apk/debug/app-debug.apk
