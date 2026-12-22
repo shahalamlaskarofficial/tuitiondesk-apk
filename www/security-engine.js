@@ -6,8 +6,8 @@
 
   const PINNED_HOST = "wkskegizvofmluzagipd.supabase.co";
   const LEASE_KEY = "td_shield_lease_v1";
-  const MAX_OFFLINE_MS = 24 * 60 * 60 * 1000; // 24-hour offline lease
-  const HEARTBEAT_MS = 5 * 60 * 1000;       // Re-verify every 5 minutes
+  const MAX_OFFLINE_MS = 24 * 60 * 60 * 1000;
+  const HEARTBEAT_MS = 5 * 60 * 1000;
 
   let _supa = null;
   let _getDeviceId = null;
@@ -16,7 +16,6 @@
   let _locked = false;
   let _timer = null;
 
-  // ---------- 1. Stable Hardware Fingerprint (SHA-256) ----------
   function getWebGLRenderer() {
     try {
       const c = document.createElement("canvas");
@@ -75,7 +74,6 @@
     return _fpPromise;
   }
 
-  // ---------- 2. Cache Wipe & Full-Screen Lockout ----------
   function wipeSensitiveStorage() {
     try {
       const keys = Object.keys(localStorage);
@@ -129,18 +127,15 @@
     if (btn) btn.addEventListener("click", function () { location.reload(); });
   }
 
-  // ---------- 3. Domain Pinning & Runtime Tamper Guard ----------
   function verifyEnvironment() {
     const cfg = window.TUITIONDESK_CONFIG || {};
     const url = String(cfg.SUPABASE_URL || "").trim();
 
-    // Pin Supabase host so nobody can redirect the app to a cloned server
     if (url && url.indexOf("https://" + PINNED_HOST) !== 0) {
       engageLock("DOMAIN_TAMPER", "Unauthorized backend endpoint detected. Official TuitionDesk build required.", false);
       return false;
     }
 
-    // Prevent iframe embedding / clickjacking
     try {
       if (window.top !== window.self) {
         engageLock("FRAME_BLOCKED", "TuitionDesk cannot run inside an embedded frame.", false);
@@ -148,10 +143,8 @@
       }
     } catch (e) {}
 
-    // Freeze config against runtime modification
     try { Object.freeze(window.TUITIONDESK_CONFIG); } catch (e) {}
 
-    // Disable right-click & DevTools shortcuts if opened in desktop browser
     document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     document.addEventListener("keydown", function (e) {
       if (
@@ -165,7 +158,6 @@
     return true;
   }
 
-  // ---------- 4. Signed Offline Lease & Server Heartbeat ----------
   async function saveLease(serverTimeMs, fp) {
     try {
       const sig = await sha256Hex(serverTimeMs + "|" + fp + "|" + PINNED_HOST);
@@ -176,7 +168,7 @@
   async function verifyOfflineLease(fp) {
     try {
       const raw = localStorage.getItem(LEASE_KEY);
-      if (!raw) return true; // Fresh login; wait for first online verify
+      if (!raw) return true;
       const obj = JSON.parse(raw);
       const expected = await sha256Hex(obj.t + "|" + fp + "|" + PINNED_HOST);
       if (obj.s !== expected) {
@@ -184,7 +176,6 @@
         return false;
       }
       const now = Date.now();
-      // Clock rolled backwards before last verified server time
       if (now < obj.t - 3600000) {
         engageLock("CLOCK_ROLLBACK", "Device clock appears rolled back. Enable Automatic Date & Time and reconnect.");
         return false;
@@ -219,7 +210,7 @@
         p_role: role
       });
 
-      if (res.error) return; // Temporary network hiccup; offline lease still protects
+      if (res.error) return;
       const data = res.data || {};
       if (data.ok) {
         if (data.server_time_ms) await saveLease(data.server_time_ms, fp);
@@ -232,7 +223,6 @@
     }
   }
 
-  // ---------- 5. Genuine AES-256-GCM Helper (Ready for Encrypted Storage) ----------
   async function deriveAesKey(salt) {
     const fp = await getFingerprint();
     const raw = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(fp + "|" + salt));

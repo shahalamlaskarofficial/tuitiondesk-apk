@@ -122,7 +122,6 @@ html, body {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* Segmented controls */
 .seg-wrap {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -151,7 +150,6 @@ html, body {
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
 }
 
-/* Inputs & password field */
 .input-field {
   width: 100%;
   padding: 10px 12px;
@@ -231,7 +229,6 @@ html, body {
   border-radius: 8px;
 }
 
-/* Modal Sheet */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -267,7 +264,6 @@ html, body {
   }
 }
 
-/* Legal scroll box */
 .legal-scroll {
   max-height: 230px;
   overflow-y: auto;
@@ -295,7 +291,6 @@ html, body {
   margin: 0 0 6px;
 }
 
-/* Tour progress dots */
 .tour-dots {
   display: flex;
   align-items: center;
@@ -316,7 +311,6 @@ html, body {
   background: #3730a3;
 }
 
-/* Attendance Controls */
 .att-btn {
   width: 40px;
   height: 40px;
@@ -369,7 +363,6 @@ html, body {
   border-bottom: 1px solid var(--border);
 }
 
-/* Bottom Navigation */
 .bottom-nav {
   position: fixed;
   bottom: 0;
