@@ -1854,25 +1854,31 @@
       }
       return;
     }
+     if (kind === "activate-license") {
+  state.busy = true; state.licError = ""; render();
+  try {
+    const fp = window.TuitionDeskShield ? await window.TuitionDeskShield.getFingerprint() : "";
+    const res = await supabase.rpc("secure_activate_license", {
+      p_license_key: String(fd.get("licenseKey") || ""),
+      p_device_id: state.deviceId,
+      p_inst_name: String(fd.get("instName") || (state.institution ? state.institution.name : "Coaching Centre")),
+      p_city: String(fd.get("city") || (state.institution ? state.institution.city : "")),
+      p_upi_vpa: String(fd.get("upiId") || (state.institution ? state.institution.upiId : "owner@upi")),
+      p_fingerprint: fp
+    });
+    if (res.error) throw res.error;
+    if (!res.data || !res.data.ok) throw new Error((res.data && res.data.error) || "Activation denied.");
+    state.busy = false;
+    toast("License activated!");
+    await loadCloudData(false);
+    if (window.TuitionDeskShield) window.TuitionDeskShield.checkNow();
+  } catch (err) {
+    state.busy = false; state.licError = err.message; render();
+  }
+  return;
+}
 
-    if (kind === "activate-license") {
-      state.busy = true; state.licError = ""; render();
-      try {
-        const res = await supabase.rpc("activate_institution_license", {
-          p_license_key: String(fd.get("licenseKey") || ""),
-          p_device_id: state.deviceId,
-          p_inst_name: String(fd.get("instName") || (state.institution ? state.institution.name : "Coaching Centre")),
-          p_city: String(fd.get("city") || (state.institution ? state.institution.city : "")),
-          p_upi_vpa: String(fd.get("upiId") || (state.institution ? state.institution.upiId : "owner@upi"))
-        });
-        if (res.error) throw res.error;
-        state.busy = false;
-        toast("License activated!");
-        await loadCloudData(false);
-      } catch (err) {
-        state.busy = false; state.licError = err.message; render();
-      }
-      return;
+    
     }
 
     if (kind === "enroll-student") {
