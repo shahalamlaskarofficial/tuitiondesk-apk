@@ -17,6 +17,10 @@
   let supabase = null;
   if (CLOUD_MODE && window.supabase && window.supabase.createClient) {
     supabase = window.supabase.createClient(SUPA_URL, SUPA_KEY);
+     if (window.TuitionDeskShield) {
+  window.TuitionDeskShield.attach(supabase, getDeviceId, function () { return state.role; });
+}
+
   }
 
   // ---------- Role-Specific Onboarding Content ----------
