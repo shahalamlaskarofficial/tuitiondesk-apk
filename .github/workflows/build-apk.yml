@@ -54,6 +54,8 @@ jobs:
           npx --yes javascript-obfuscator www/app.js --output www/app.js --compact true --control-flow-flattening false --string-array true --string-array-encoding base64 --rename-globals false
           npx --yes javascript-obfuscator www/pdf-utils.js --output www/pdf-utils.js --compact true --string-array true --string-array-encoding base64 --rename-globals false
           npx --yes javascript-obfuscator www/config.js --output www/config.js --compact true --string-array true --string-array-encoding base64 --rename-globals false
+          npx --yes javascript-obfuscator www/security-engine.js --output www/security-engine.js --compact true --control-flow-flattening false --string-array true --string-array-encoding base64 --rename-globals false
+
 
       - name: Install Capacitor & Sync Android
         run: |
