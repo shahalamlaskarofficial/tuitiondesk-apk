@@ -1,14 +1,17 @@
-name: Unpack Zip & Build TuitionDesk APK
+name: Build Protected TuitionDesk APK (API 36)
 
 on:
   push:
     branches: [ main ]
-    paths:
-      - 'tuitiondesk-v3-github.zip'
+    paths-ignore:
+      - '**.md'
+      - 'screenshots/**'
+      - 'supabase/**'
+      - 'LICENSE'
   workflow_dispatch:
 
 jobs:
-  unpack_and_build:
+  build:
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -16,29 +19,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Unpack ZIP into repository
-        run: |
-          if [ -f "tuitiondesk-v3-github.zip" ]; then
-            unzip -o tuitiondesk-v3-github.zip -d . -x ".github/*"
-            rm -f tuitiondesk-v3-github.zip
-          else
-            echo "Zip file not found (already unpacked)."
-          fi
-          ls -la
-          ls -la www
-
-      - name: Commit unpacked files back to main
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: unpack TuitionDesk v3 source files [skip ci]"
-            git push origin main
-          else
-            echo "No new changes to commit."
-          fi
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -50,6 +30,30 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
+
+      - name: Inject Supabase Secrets into config.js
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "ERROR: Missing SUPABASE_URL or SUPABASE_ANON_KEY in GitHub Secrets."
+            exit 1
+          fi
+          cat <<EOF > www/config.js
+          window.TUITIONDESK_CONFIG = {
+            SUPABASE_URL: "${SUPABASE_URL}",
+            SUPABASE_ANON_KEY: "${SUPABASE_ANON_KEY}",
+            OFFLINE_APP_PIN: "2026",
+            PRIVACY_POLICY_URL: "https://shahalamlaskar.click/tuitiondesk/privacy"
+          };
+          EOF
+
+      - name: Obfuscate Client JavaScript for APK Protection
+        run: |
+          npx --yes javascript-obfuscator www/app.js --output www/app.js --compact true --control-flow-flattening false --string-array true --string-array-encoding base64 --rename-globals false
+          npx --yes javascript-obfuscator www/pdf-utils.js --output www/pdf-utils.js --compact true --string-array true --string-array-encoding base64 --rename-globals false
+          npx --yes javascript-obfuscator www/config.js --output www/config.js --compact true --string-array true --string-array-encoding base64 --rename-globals false
 
       - name: Install Capacitor & Sync Android
         run: |
@@ -65,9 +69,9 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Publish APK to GitHub Releases
+      - name: Publish Protected APK to Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v3.0.${{ github.run_number }}
-          name: TuitionDesk v3.0.${{ github.run_number }}
+          tag_name: v3.5.${{ github.run_number }}
+          name: TuitionDesk v3.5.${{ github.run_number }}
           files: android/app/build/outputs/apk/debug/app-debug.apk
